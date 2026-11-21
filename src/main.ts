@@ -46,19 +46,23 @@ console.log('Корзина: после очистки', basketModel.getItems())
 buyerModel.setField('payment', 'card');
 buyerModel.setField('address', 'Москва, ул. Тверская, 1');
 console.log('Покупатель: частичное заполнение (только оплата и адрес)', buyerModel.getBuyer());
+console.log('Покупатель: ошибки валидации при частичном заполнении', buyerModel.validate());
 
 buyerModel.setField('email', 'julia@example.com');
 buyerModel.setField('phone', '+7 999 123-45-67');
 console.log('Покупатель: все данные', buyerModel.getBuyer());
 console.log('Покупатель: ошибки валидации (пустой объект — ошибок нет)', buyerModel.validate());
-console.log('Покупатель: ошибки формы первого шага', buyerModel.validate(['payment', 'address']));
 
 buyerModel.clearBuyer();
 console.log('Покупатель: данные после очистки', buyerModel.getBuyer());
 console.log('Покупатель: ошибки валидации после очистки', buyerModel.validate());
 
 // Получение товаров с сервера и сохранение в модель каталога
-api.getProducts().then((response) => {
-    catalogModel.setItems(response.items);
-    console.log('Каталог, полученный с сервера:', catalogModel.getItems());
-});
+api.getProducts()
+    .then((response) => {
+        catalogModel.setItems(response.items);
+        console.log('Каталог, полученный с сервера:', catalogModel.getItems());
+    })
+    .catch((error) => {
+        console.log('Ошибка при получении каталога с сервера:', error);
+    });

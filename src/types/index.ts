@@ -23,11 +23,12 @@ export interface IProduct {
 
 /* Данные покупателя для оформления заказа */
 export interface IBuyer {
-    payment: TPayment;
+    payment: TPayment | null;
     email: string;
     phone: string;
     address: string;
 }
+
 /* Ответ сервера: список товаров каталога */
 export interface IProductsResponse {
     total: number;
@@ -36,6 +37,7 @@ export interface IProductsResponse {
 
 /* Данные заказа, отправляемые на сервер */
 export interface IOrderRequest extends IBuyer {
+    payment: TPayment; // к моменту отправки заказа способ оплаты уже выбран
     total: number;
     items: string[];
 }

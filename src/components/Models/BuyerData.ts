@@ -1,12 +1,5 @@
 import type { FormErrors, IBuyer, TPayment } from '../../types';
 
-const errorMessages: Record<keyof IBuyer, string> = {
-    payment: 'Не выбран способ оплаты',
-    address: 'Укажите адрес доставки',
-    email: 'Укажите электронную почту',
-    phone: 'Укажите телефон'
-};
-
 export class BuyerData {
     protected payment: TPayment | null = null;
     protected address: string = '';
@@ -19,7 +12,7 @@ export class BuyerData {
 
     getBuyer(): IBuyer {
         return {
-            payment: this.payment as TPayment,
+            payment: this.payment,
             address: this.address,
             email: this.email,
             phone: this.phone
@@ -33,17 +26,20 @@ export class BuyerData {
         this.phone = '';
     }
 
-    validate(fields?: Array<keyof IBuyer>): FormErrors {
+    validate(): FormErrors {
         const errors: FormErrors = {};
-        const fieldsToCheck = fields ?? ['payment', 'address', 'email', 'phone'];
-
-        fieldsToCheck.forEach((field) => {
-            const value = field === 'payment' ? this.payment : this[field];
-            if (!value) {
-                errors[field] = errorMessages[field];
-            }
-        });
-
+        if (!this.payment) {
+            errors.payment = 'Необходимо выбрать способ оплаты';
+        }
+        if (!this.email.trim()) {
+            errors.email = 'Необходимо указать email';
+        }
+        if (!this.phone.trim()) {
+            errors.phone = 'Необходимо указать телефон';
+        }
+        if (!this.address.trim()) {
+            errors.address = 'Необходимо указать адрес';
+        }
         return errors;
     }
 }
