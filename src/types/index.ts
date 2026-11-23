@@ -37,7 +37,6 @@ export interface IProductsResponse {
 
 /* Данные заказа, отправляемые на сервер */
 export interface IOrderRequest extends IBuyer {
-    payment: TPayment; // к моменту отправки заказа способ оплаты уже выбран
     total: number;
     items: string[];
 }
