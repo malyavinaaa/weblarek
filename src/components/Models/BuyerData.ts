@@ -1,13 +1,21 @@
+import type { IEvents } from '../base/Events';
 import type { FormErrors, IBuyer, TPayment } from '../../types';
 
+/**
+ * Модель данных покупателя: хранит данные для оформления заказа,
+ * валидирует их. Об изменениях сообщает событием buyer:changed.
+ */
 export class BuyerData {
     protected payment: TPayment | null = null;
     protected address: string = '';
     protected email: string = '';
     protected phone: string = '';
 
+    constructor(protected events: IEvents) {}
+
     setField<K extends keyof IBuyer>(field: K, value: IBuyer[K]): void {
         Object.assign(this, { [field]: value } as Partial<IBuyer>);
+        this.events.emit('buyer:changed');
     }
 
     getBuyer(): IBuyer {
@@ -24,6 +32,7 @@ export class BuyerData {
         this.address = '';
         this.email = '';
         this.phone = '';
+        this.events.emit('buyer:changed');
     }
 
     validate(): FormErrors {

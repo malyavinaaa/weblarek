@@ -46,3 +46,90 @@ export interface IOrderResponse {
     id: string;
     total: number;
 }
+
+/* --- Типы слоя представления (View) --- */
+
+/* Данные страницы: каталог и счётчик корзины */
+export interface IPageData {
+    items: HTMLElement[];
+    counter: number;
+}
+
+/* Данные модального окна: DOM-элемент содержимого */
+export interface IModalData {
+    content: HTMLElement;
+}
+
+/* Общие данные любой карточки товара */
+export interface ICardData {
+    title: string;
+    price: number | null;
+}
+
+/* Карточка каталога */
+export interface ICardCatalogData extends ICardData {
+    category: string;
+    image: string;
+}
+
+/* Состояние кнопки в карточке подробного просмотра */
+export interface ICardButton {
+    label: string;
+    disabled: boolean;
+}
+
+/* Карточка подробного просмотра */
+export interface ICardPreviewData extends ICardData {
+    category: string;
+    image: string;
+    description: string;
+    button: ICardButton;
+}
+
+/* Карточка товара в корзине */
+export interface ICardBasketData extends ICardData {
+    index: number;
+}
+
+/* Действия карточки каталога */
+export interface ICardActions {
+    onClick: () => void;
+}
+
+/* Действия карточки корзины */
+export interface IBasketActions {
+    onRemove: () => void;
+}
+
+/* Данные окна корзины */
+export interface IBasketViewData {
+    items: HTMLElement[];
+    total: number;
+}
+
+/* Данные формы первого шага оформления */
+export interface IOrderFormData {
+    payment: TPayment | null;
+    address: string;
+    valid: boolean;
+    errors: string;
+}
+
+/* Данные формы второго шага оформления */
+export interface IContactsFormData {
+    email: string;
+    phone: string;
+    valid: boolean;
+    errors: string;
+}
+
+/* Данные сообщения об успешной оплате */
+export interface ISuccessData {
+    total: number;
+}
+
+/* Данные события form:changed */
+export interface IFormChangedData {
+    field: keyof IBuyer;
+    value: string;
+}
