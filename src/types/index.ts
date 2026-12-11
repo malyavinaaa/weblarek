@@ -49,9 +49,13 @@ export interface IOrderResponse {
 
 /* --- Типы слоя представления (View) --- */
 
-/* Данные страницы: каталог и счётчик корзины */
-export interface IPageData {
+/* Данные галереи каталога */
+export interface IGalleryData {
     items: HTMLElement[];
+}
+
+/* Данные шапки страницы: счётчик корзины */
+export interface IHeaderData {
     counter: number;
 }
 
@@ -63,7 +67,7 @@ export interface IModalData {
 /* Общие данные любой карточки товара */
 export interface ICardData {
     title: string;
-    price: number | null;
+    price: string;
 }
 
 /* Карточка каталога */
@@ -104,32 +108,34 @@ export interface IBasketActions {
 /* Данные окна корзины */
 export interface IBasketViewData {
     items: HTMLElement[];
-    total: number;
+    total: string;
+    checkoutEnabled: boolean;
+}
+
+/* Общее состояние любой формы: доступность кнопки и текст ошибок */
+export interface IFormState {
+    valid: boolean;
+    errors: string;
 }
 
 /* Данные формы первого шага оформления */
-export interface IOrderFormData {
+export interface IOrderFormData extends IFormState {
     payment: TPayment | null;
     address: string;
-    valid: boolean;
-    errors: string;
 }
 
 /* Данные формы второго шага оформления */
-export interface IContactsFormData {
+export interface IContactsFormData extends IFormState {
     email: string;
     phone: string;
-    valid: boolean;
-    errors: string;
 }
+
+/* Данные события form:changed: способ оплаты или текстовое поле */
+export type TFormChangedData =
+    | { field: 'payment'; value: TPayment }
+    | { field: 'email' | 'phone' | 'address'; value: string };
 
 /* Данные сообщения об успешной оплате */
 export interface ISuccessData {
     total: number;
-}
-
-/* Данные события form:changed */
-export interface IFormChangedData {
-    field: keyof IBuyer;
-    value: string;
 }

@@ -6,17 +6,22 @@ import type { ICardData } from '../../types';
 /**
  * Устанавливает текст категории и класс-модификатор фона
  * по словарю categoryMap. Общая утилита карточек каталога
- * и подробного просмотра.
+ * и подробного просмотра: модификатор применяется только
+ * для категорий, содержащихся в словаре.
  */
 export function setCategory(element: HTMLElement, value: string) {
     element.textContent = value;
-    const modifier = categoryMap[value as keyof typeof categoryMap];
-    element.className = 'card__category' + (modifier ? ` ${modifier}` : '');
+    if (Object.prototype.hasOwnProperty.call(categoryMap, value)) {
+        element.className = `card__category ${categoryMap[value as keyof typeof categoryMap]}`;
+    } else {
+        element.className = 'card__category';
+    }
 }
 
 /**
  * Абстрактный родитель всех карточек товара: хранит общие элементы
- * (название и цену) и их сеттеры.
+ * (название и цену) и их сеттеры. Текст цены приходит готовым
+ * из презентера.
  */
 export abstract class Card<T extends ICardData = ICardData> extends Component<ICardData & T> {
     protected titleElement: HTMLElement;
@@ -33,7 +38,7 @@ export abstract class Card<T extends ICardData = ICardData> extends Component<IC
         this.titleElement.textContent = value;
     }
 
-    protected set price(value: number | null) {
-        this.priceElement.textContent = value === null ? 'Бесценно' : `${value} синапсов`;
+    protected set price(value: string) {
+        this.priceElement.textContent = value;
     }
 }

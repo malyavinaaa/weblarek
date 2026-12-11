@@ -3,13 +3,15 @@ import type { FormErrors, IBuyer, TPayment } from '../../types';
 
 /**
  * Модель данных покупателя: хранит данные для оформления заказа,
- * валидирует их. Об изменениях сообщает событием buyer:changed.
+ * валидирует их, а также ведёт состояние отправки заказа на сервер.
+ * Об изменениях данных сообщает событием buyer:changed.
  */
 export class BuyerData {
     protected payment: TPayment | null = null;
     protected address: string = '';
     protected email: string = '';
     protected phone: string = '';
+    protected orderSubmitting: boolean = false;
 
     constructor(protected events: IEvents) {}
 
@@ -33,6 +35,19 @@ export class BuyerData {
         this.email = '';
         this.phone = '';
         this.events.emit('buyer:changed');
+    }
+
+    /**
+     * Устанавливает состояние отправки заказа: true — запрос
+     * выполняется на сервере и повторная отправка блокируется.
+     * Сбрасывается после завершения запроса.
+     */
+    setOrderSubmitting(value: boolean): void {
+        this.orderSubmitting = value;
+    }
+
+    isOrderSubmitting(): boolean {
+        return this.orderSubmitting;
     }
 
     validate(): FormErrors {

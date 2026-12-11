@@ -5,7 +5,8 @@ import type { IBasketViewData } from '../../types';
 
 /**
  * Окно корзины. Статический компонент: создаётся один раз из шаблона
- * basket, содержимое меняется через render().
+ * basket. Надпись «Корзина пуста» показывают стили заготовки,
+ * когда список не содержит дочерних элементов.
  */
 export class Basket extends Component<IBasketViewData> {
     protected listElement: HTMLElement;
@@ -20,21 +21,19 @@ export class Basket extends Component<IBasketViewData> {
         this.orderButtonElement = ensureElement<HTMLButtonElement>('.basket__button', this.container);
 
         this.orderButtonElement.addEventListener('click', () => {
-            this.events.emit('basket:checkout');
+            this.events.emit('basket:checkout-click');
         });
     }
 
     protected set items(items: HTMLElement[]) {
-        if (items.length === 0) {
-            this.listElement.replaceChildren('Корзина пуста');
-            this.orderButtonElement.disabled = true;
-        } else {
-            this.listElement.replaceChildren(...items);
-            this.orderButtonElement.disabled = false;
-        }
+        this.listElement.replaceChildren(...items);
     }
 
-    protected set total(value: number) {
-        this.priceElement.textContent = `${value} синапсов`;
+    protected set total(value: string) {
+        this.priceElement.textContent = value;
+    }
+
+    protected set checkoutEnabled(value: boolean) {
+        this.orderButtonElement.disabled = !value;
     }
 }
