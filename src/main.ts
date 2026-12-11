@@ -150,7 +150,8 @@ events.on('basket:open', () => {
 });
 
 // Отрисовка обеих форм из текущего состояния модели покупателя.
-// Используется и обработчиком buyer:changed, и при запуске
+// Используется и обработчиком buyer:changed, и при запуске.
+// Кнопка «Оплатить» блокируется также на время отправки заказа.
 const renderForms = () => {
     const buyer = buyerModel.getBuyer();
     const errors = buyerModel.validate();
@@ -162,10 +163,11 @@ const renderForms = () => {
         errors: [errors.payment, errors.address].filter(Boolean).join(' '),
     });
 
+    const contactsValid = !errors.email && !errors.phone && !buyerModel.isOrderSubmitting();
     contactsForm.render({
         email: buyer.email,
         phone: buyer.phone,
-        valid: !errors.email && !errors.phone,
+        valid: contactsValid,
         errors: [errors.email, errors.phone].filter(Boolean).join(' '),
     });
 };
@@ -190,7 +192,7 @@ events.on('order:submit', () => {
 
 // Нажата кнопка «Оплатить» → собрать заказ из моделей и отправить на сервер.
 // Состояние отправки хранится в модели покупателя: пока запрос выполняется,
-// повторные нажатия не отправляют новый заказ.
+// кнопка «Оплатить» заблокирована и повторные нажатия не отправляют заказ.
 events.on('contacts:submit', () => {
     if (buyerModel.isOrderSubmitting()) {
         return;

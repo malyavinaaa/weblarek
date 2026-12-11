@@ -4,7 +4,7 @@ import type { FormErrors, IBuyer, TPayment } from '../../types';
 /**
  * Модель данных покупателя: хранит данные для оформления заказа,
  * валидирует их, а также ведёт состояние отправки заказа на сервер.
- * Об изменениях данных сообщает событием buyer:changed.
+ * Об изменениях данных и статуса отправки сообщает событием buyer:changed.
  */
 export class BuyerData {
     protected payment: TPayment | null = null;
@@ -40,10 +40,16 @@ export class BuyerData {
     /**
      * Устанавливает состояние отправки заказа: true — запрос
      * выполняется на сервере и повторная отправка блокируется.
+     * Изменение статуса сообщается событием buyer:changed —
+     * презентер блокирует кнопку «Оплатить» на время запроса.
      * Сбрасывается после завершения запроса.
      */
     setOrderSubmitting(value: boolean): void {
+        if (this.orderSubmitting === value) {
+            return;
+        }
         this.orderSubmitting = value;
+        this.events.emit('buyer:changed');
     }
 
     isOrderSubmitting(): boolean {
